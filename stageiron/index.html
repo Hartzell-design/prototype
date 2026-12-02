@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#F5F6F8; --panel:#fff; --ink:#0B0D12; --ink2:#252A35; --muted:#5D6574; --faint:#8B93A1;
+  --bg:#F5F6F8; --panel:#fff; --ink:#0B0D12; --ink2:#252A35; --muted:#5D6574; --faint:#6E7686;
   --line:#E4E7EC; --line2:#EEF0F3; --side:#0B0D12; --side2:#151821; --side-line:#222634;
   --acc:#5B4BF5; --acc-soft:#F0EEFF; --ai1:#8B5CF6; --ai2:#06B6D4; --ai-soft:#F5F2FF; --ai-line:#E0D7FF;
   --grad:linear-gradient(120deg,#8B5CF6 0%,#6366F1 45%,#06B6D4 100%);
@@ -644,6 +644,45 @@ body.solo-on .solo .mapp{border-radius:0}
   .qr-box{align-self:center}
   .toast{bottom:80px;max-width:calc(100vw - 24px)}
 }
+
+/* ---- final build additions ---- */
+.tfoot{display:flex;align-items:center;gap:8px;padding:11px 18px;font-size:12.5px;color:var(--muted)}
+.tfoot .sp{flex:1}
+.empty-row td{padding:34px 18px;text-align:center;color:var(--muted);white-space:normal}
+.rowact:focus-visible{opacity:1}
+@media (hover:none){.rowact{opacity:1}}
+.an-empty{display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:56px 28px 60px;min-height:380px}
+.an-empty .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--ai-soft);color:#6D28D9}
+.an-empty h4{margin:4px 0 0;font-size:16px;letter-spacing:-.01em}
+.an-empty p{margin:0;max-width:380px;font-size:13px;color:var(--muted);line-height:1.55}
+#analytics.empty .an-empty{display:flex}
+#analytics.empty .akpis,#analytics.empty .bars,#analytics.empty .bx,#analytics.empty .an-grid,#analytics.empty .card-h .sample{display:none}
+.insight.gone{display:none}
+.ins-undo{display:none;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);padding:4px 2px}
+.ins-undo.on{display:flex}
+.ins-undo button{all:unset;cursor:pointer;color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.sw-t:focus-visible,.btn:focus-visible,.nav:focus-visible,.seg button:focus-visible,.tabs button:focus-visible,.pcard:focus-visible{outline:2px solid #6366F1;outline-offset:2px}
+@media (max-width:760px){
+  #demoTable{overflow-x:visible}
+  #demoTable table{min-width:0}
+  #demoTable thead{display:none}
+  #demoTable tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;padding:12px 14px;border-bottom:1px solid var(--line2);align-items:center}
+  #demoTable td{padding:0;border:0;white-space:normal}
+  #demoTable td:nth-child(1){grid-column:1/-1}
+  #demoTable td:nth-child(3){display:none}
+  #demoTable td:nth-child(4){font-size:12px;color:var(--muted);grid-column:1}
+  #demoTable td:nth-child(4)::before{content:"Last presented · ";color:var(--faint)}
+  #demoTable td:nth-child(4){margin-top:-4px}
+  #demoTable td:nth-child(5){grid-column:2;grid-row:2}
+  #demoTable td:nth-child(6){grid-column:1/-1;text-align:left!important}
+  #demoTable td:nth-child(6) .btn{width:100%;justify-content:center}
+  #demoTable td:nth-child(6) .rowact{display:none}
+  #demoTable .empty-row{display:block!important}
+  #demoTable .empty-row td{display:block}
+  .tfoot{padding:11px 14px}
+  .page{padding-bottom:64px}
+  .an-empty{min-height:0;padding:36px 20px 40px}
+}
 </style>
 </head>
 <body>
@@ -672,7 +711,7 @@ body.solo-on .solo .mapp{border-radius:0}
       <div class="crumbs" id="crumbs"></div>
       <div class="sp"></div>
       <span class="pill"><span class="dot"></span>Prototype · fictional data</span>
-      <button class="btn" id="tourBtn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z" fill="currentColor"/></svg><span class="bl">Take the tour</span></button>
+      <button class="btn" id="tourBtn" aria-label="Take the tour"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z" fill="currentColor"/></svg><span class="bl">Take the tour</span></button>
       <button class="btn pri hide-dash" id="presentBtn"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5l12 7-12 7z"/></svg>Present</button>
     </header>
 
@@ -699,11 +738,12 @@ body.solo-on .solo .mapp{border-radius:0}
         </div>
         <div class="card" id="demoTable">
           <div class="card-h"><h3>Demos</h3><span class="tag">12</span><div class="sp"></div>
-            <div class="seg"><button class="on">All</button><button>Mine</button><button>Shared</button></div></div>
+            <div class="seg" id="demoFilter" role="group" aria-label="Filter demos"><button class="on" data-f="all" aria-pressed="true">All</button><button data-f="mine" aria-pressed="false">Mine</button><button data-f="shared" aria-pressed="false">Shared</button></div></div>
           <table>
             <thead><tr><th>Prospect</th><th>Status</th><th class="hide-md">Owner</th><th>Last presented</th><th>Views</th><th></th></tr></thead>
             <tbody id="demoRows"></tbody>
           </table>
+          <div class="tfoot" id="demoFoot"></div>
         </div>
       </div>
     </section>
@@ -724,11 +764,11 @@ body.solo-on .solo .mapp{border-radius:0}
           <div class="tabp on" id="t-brand">
             <div class="grp" id="brandCard">
               <label>Prospect website <span class="sp"></span><span class="aitag">✦ AI</span></label>
-              <div class="inrow"><input class="inp" id="site" placeholder="company.com" value=""><button class="btn" id="pullBrand"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9z"/></svg>Pull brand</button></div>
+              <div class="inrow"><input class="inp" id="site" aria-label="Prospect website" placeholder="company.com" value=""><button class="btn" id="pullBrand"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9z"/></svg>Pull brand</button></div>
               <div class="detected" id="detected"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Found logo, palette &amp; voice on <b id="detSite">lumenbio.example</b></span><span class="pal"><i style="background:#0F8B74"></i><i style="background:#F2B544"></i><i style="background:#0B2E2A"></i></span></div>
             </div>
-            <div class="grp"><label>Company name</label><input class="inp" id="pName" value="Lumen Biotech"></div>
-            <div class="grp"><label>Plan name</label><input class="inp" id="planName" value="Lumen Biotech 401(k) Plan"></div>
+            <div class="grp"><label>Company name</label><input class="inp" id="pName" aria-label="Company name" value="Lumen Biotech"></div>
+            <div class="grp"><label>Plan name</label><input class="inp" id="planName" aria-label="Plan name" value="Lumen Biotech 401(k) Plan"></div>
             <div class="grp"><label>Logo</label><div class="logos" id="logos"></div></div>
             <div class="grp"><label>Primary color</label><div class="sw" id="swatches"></div></div>
             <div class="grp"><label>Corner style</label><div class="seg" id="corners"><button data-r="4">Sharp</button><button class="on" data-r="14">Rounded</button><button data-r="22">Soft</button></div></div>
@@ -739,7 +779,7 @@ body.solo-on .solo .mapp{border-radius:0}
             <div class="aicard" id="aiCard"><div>
               <h4><svg width="14" height="14" viewBox="0 0 24 24" fill="url(#lg)"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9z"/></svg>Generate from a description</h4>
               <p>Describe the prospect's workforce. We'll create realistic personas, balances and fund mixes. All values are fictional.</p>
-              <textarea class="inp" id="prompt" placeholder="e.g. 500-person biotech, young workforce, Boston area"></textarea>
+              <textarea class="inp" id="prompt" aria-label="Describe the prospect's workforce" placeholder="e.g. 500-person biotech, young workforce, Boston area"></textarea>
               <ul class="aisteps" id="aiSteps"></ul>
               <div class="aisum" id="aiSum"></div>
               <div class="foot"><span class="tag">4 personas</span><span class="tag">Keystone fund lineup</span><span class="sp"></span><button class="btn ai sm" id="genBtn">✦ Generate</button></div>
@@ -750,11 +790,11 @@ body.solo-on .solo .mapp{border-radius:0}
             </div>
             <div class="grp" id="dataGrp">
               <label>Data for <span id="dWho" style="margin-left:3px"></span></label>
-              <div class="grp"><div class="lab">Account balance</div><div class="rng"><input type="range" id="dBal" min="0" max="600000" step="250"><div class="val" id="dBalV"></div></div></div>
-              <div class="grp"><div class="lab">Contribution rate</div><div class="rng"><input type="range" id="dC" min="0" max="20" step="1"><div class="val" id="dCV"></div></div></div>
+              <div class="grp"><div class="lab">Account balance</div><div class="rng"><input type="range" id="dBal" aria-label="Account balance" min="0" max="600000" step="250"><div class="val" id="dBalV"></div></div></div>
+              <div class="grp"><div class="lab">Contribution rate</div><div class="rng"><input type="range" id="dC" aria-label="Contribution rate" min="0" max="20" step="1"><div class="val" id="dCV"></div></div></div>
               <div class="two">
-                <div><div class="lab">Salary</div><input class="inp" id="dSal" inputmode="numeric"></div>
-                <div><div class="lab">Employer match</div><select class="inp" id="dMatch"><option value="4">100% up to 4%</option><option value="5">100% up to 5%</option><option value="6">100% up to 6%</option></select></div>
+                <div><div class="lab">Salary</div><input class="inp" id="dSal" aria-label="Salary" inputmode="numeric"></div>
+                <div><div class="lab">Employer match</div><select class="inp" id="dMatch" aria-label="Employer match"><option value="4">100% up to 4%</option><option value="5">100% up to 5%</option><option value="6">100% up to 6%</option></select></div>
               </div>
               <div class="grp" style="margin-top:14px"><div class="lab">Fund mix <span class="sp"></span><small>Keystone lineup</small></div><div id="dFunds"></div></div>
             </div>
@@ -799,18 +839,18 @@ body.solo-on .solo .mapp{border-radius:0}
           <h2>Enrollment email</h2><p>What Lumen employees receive when the plan launches. Merge fields fill from the selected persona.</p>
         </div>
         <div class="ctrl-b ed">
-          <div class="grp"><label>From</label><input class="inp" id="eFrom" value="Lumen Biotech Benefits"></div>
-          <div class="grp" id="subjGrp"><label>Subject <span class="sp"></span><button class="btn ghost sm" id="suggBtn" style="color:#6D28D9">✦ Suggest</button></label><input class="inp" id="eSubj"><div class="sugg" id="sugg"></div></div>
+          <div class="grp"><label>From</label><input class="inp" id="eFrom" aria-label="From" value="Lumen Biotech Benefits"></div>
+          <div class="grp" id="subjGrp"><label>Subject <span class="sp"></span><button class="btn ghost sm" id="suggBtn" style="color:#6D28D9">✦ Suggest</button></label><input class="inp" id="eSubj" aria-label="Subject"><div class="sugg" id="sugg"></div></div>
           <div class="grp" id="toneGrp">
             <label>Tone</label>
             <div class="seg" id="tone"><button class="on" data-t="standard">Standard</button><button data-t="formal">Formal</button><button data-t="lumen">✦ Lumen's voice</button></div>
           </div>
           <div class="grp" id="bodyGrp">
             <label>Body <span class="sp"></span><button class="btn ai sm" id="rewriteBtn">✦ Rewrite in Lumen's voice</button></label>
-            <textarea class="inp" id="eBody"></textarea>
+            <textarea class="inp" id="eBody" aria-label="Email body"></textarea>
             <div class="mf" id="mfields"></div>
           </div>
-          <div class="grp"><label>Button</label><input class="inp" id="eCta" value="Enroll in 5 minutes"></div>
+          <div class="grp"><label>Button</label><input class="inp" id="eCta" aria-label="Button text" value="Enroll in 5 minutes"></div>
         </div>
       </div>
       <div class="stagewrap">
@@ -822,7 +862,7 @@ body.solo-on .solo .mapp{border-radius:0}
     <!-- 6. Share -->
     <section class="view" id="v-share">
       <div class="page">
-        <div class="ph"><div><h1>Share &amp; analytics</h1><p>Send Lumen a live link to the tailored demo and see what they engage with.</p></div><div class="sp"></div><span class="sample">Sample data: engagement shown is illustrative</span></div>
+        <div class="ph"><div><h1>Share &amp; analytics</h1><p id="shareSub">Send Lumen a live link to the tailored demo and see what they engage with.</p></div></div>
         <div class="share-grid">
           <div style="display:grid;gap:18px;grid-template-columns:minmax(0,1fr)">
             <div class="card" id="linkCard">
@@ -830,21 +870,23 @@ body.solo-on .solo .mapp{border-radius:0}
               <div style="padding:16px 18px">
                 <div class="linkbox"><span class="mono">stageiron.app/d/lumen-biotech-7kq2</span><button class="btn sm pri" id="copyBtn">Copy link</button></div>
                 <div style="margin-top:14px">
-                  <div class="setrow"><div><b style="font-weight:600">Require email to view</b><small>Know who's watching</small></div><div class="sp"></div><button class="sw-t on" aria-label="Require email"></button></div>
-                  <div class="setrow"><div><b style="font-weight:600">Let viewers switch personas</b><small>Maya, Diego, Priya, Sam</small></div><div class="sp"></div><button class="sw-t on" aria-label="Switch personas"></button></div>
-                  <div class="setrow"><div><b style="font-weight:600">Guided walkthrough</b><small>Uses your talk track as captions</small></div><div class="sp"></div><button class="sw-t on" aria-label="Guided walkthrough"></button></div>
-                  <div class="setrow"><div><b style="font-weight:600">Link expires</b><small>Then it shows a "contact your rep" page</small></div><div class="sp"></div><select class="inp" style="width:auto;padding:5px 8px;font-size:12.5px"><option>In 30 days</option><option>In 7 days</option><option>Never</option></select></div>
+                  <div class="setrow"><div><b style="font-weight:600">Require email to view</b><small>Know who's watching</small></div><div class="sp"></div><button class="sw-t on" aria-label="Require email to view" aria-pressed="true"></button></div>
+                  <div class="setrow"><div><b style="font-weight:600">Let viewers switch personas</b><small id="swPersonas">Maya, Diego, Priya, Sam</small></div><div class="sp"></div><button class="sw-t on" aria-label="Let viewers switch personas" aria-pressed="true"></button></div>
+                  <div class="setrow"><div><b style="font-weight:600">Guided walkthrough</b><small>Uses your talk track as captions</small></div><div class="sp"></div><button class="sw-t on" aria-label="Guided walkthrough" aria-pressed="true"></button></div>
+                  <div class="setrow"><div><b style="font-weight:600">Link expires</b><small>Then it shows a "contact your rep" page</small></div><div class="sp"></div><select class="inp" id="expSel" aria-label="Link expires" style="width:auto;padding:5px 8px;font-size:12.5px"><option>In 30 days</option><option>In 7 days</option><option>Never</option></select></div>
                 </div>
               </div>
             </div>
             <div class="insight" id="insight"><div>
               <span class="aitag">✦ Next best action</span>
               <p><b>Lumen's CFO spent 4m 10s on fund fees and the projection.</b> Cost is likely the open question. Send a fee comparison before Thursday's call.</p>
-              <div style="display:flex;gap:8px"><button class="btn sm pri" id="draftFU">Draft follow-up</button><button class="btn sm">Dismiss</button></div>
+              <div style="display:flex;gap:8px"><button class="btn sm pri" id="draftFU">Draft follow-up</button><button class="btn sm" id="insDismiss">Dismiss</button></div>
             </div></div>
+            <div class="ins-undo" id="insUndo">Suggestion dismissed.<button id="insUndoBtn">Undo</button></div>
           </div>
           <div class="card" id="analytics">
-            <div class="card-h"><h3>Engagement</h3><span class="tag">Last 14 days</span><div class="sp"></div><span class="sample">Sample data</span></div>
+            <div class="card-h"><h3>Engagement</h3><span class="tag" id="anRange">First 14 days</span><div class="sp"></div><span class="sample">Sample data · illustrative</span></div>
+            <div class="an-empty" id="anEmpty"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h4 id="anEmptyH">No views yet</h4><p id="anEmptyP">Copy the link and send it after the meeting. Views, time on each section and forwards will show up here.</p><button class="btn" id="anPreview">Preview with sample engagement</button></div>
             <div class="akpis">
               <div class="akpi"><div class="l">Views</div><div class="v">23</div></div>
               <div class="akpi"><div class="l">Unique viewers</div><div class="v">7</div></div>
@@ -990,6 +1032,7 @@ const ROWS = [
 ];
 
 const S = {
+  filter:"all", shared:false, presented:false, insightOff:false,
   view:"dashboard", name:"Lumen Biotech", plan:"Lumen Biotech 401(k) Plan", logo:"mono", color:"#1B3A6B", rad:14, match:6,
   personas: DEFAULT_P.map(p => ({...p, funds:{...p.funds}})), active:0, generated:false, branded:false,
   mods:{overview:true,nudge:true,contrib:true,roth:false,alloc:true,proj:true,loans:true},
@@ -1118,7 +1161,8 @@ function patchApps(){
 }
 function bindApp(root){
   root.addEventListener("input", e => { if (e.target.classList.contains("k-slider")){ cur().c = +e.target.value; patchApps(); } });
-  root.addEventListener("click", e => { const b = e.target.closest("[data-nudge]"); if (b){ if (b.dataset.nudge === "1"){ cur().c = S.match; patchApps(); toast(`Contribution set to ${S.match}%: full match unlocked`); } else toast("Opens the next step in Keystone (prototype)"); } });
+  root.addEventListener("click", e => { const b = e.target.closest("[data-nudge]"); if (b){ if (b.dataset.nudge === "1"){ cur().c = S.match; patchApps(); toast(`Contribution set to ${S.match}%: full match unlocked`); } else toast("Opens the next step in Keystone (prototype)"); return; }
+    const k = e.target.closest(".k-btn,.m-row,[data-kact]"); if (k && !k.closest("[data-nudge]")){ const t = (k.textContent || "").trim().replace(/\s+/g," ").slice(0,40); if (t) toast(`“${esc(t)}” opens in the live Keystone product. Not part of this prototype.`); } });
 }
 
 /* ---------- Render ---------- */
@@ -1161,14 +1205,29 @@ function renderPersonasLight(){ $$("#personas .pcard").forEach((b,i) => { const 
 function renderMods(){
   $("#mods").innerHTML = MODS.map(m => `<div class="tog"><div class="tx"><b>${m.n}</b><small>${m.d}</small></div><button class="sw-t ${S.mods[m.k]?"on":""}" data-mod="${m.k}" ${m.lock?"disabled":""} aria-label="${m.n}" aria-pressed="${!!S.mods[m.k]}"></button></div>`).join("");
 }
+function lumenRow(){
+  const r = ROWS[0];
+  r.v = S.shared ? 23 : 0; r.sp = [3,5,2,1,4,2,3];
+  if (S.shared){ r.st = "shared"; r.stl = "Shared · sample views"; r.last = S.presented ? "Today" : "Not yet"; }
+  else if (S.presented){ r.st = "pres"; r.stl = "Presented"; r.last = "Today"; }
+  else { r.st = "draft"; r.stl = S.generated || S.branded ? "Draft · AI-assisted" : "Draft"; r.last = "Not yet"; }
+}
 function renderDash(){
-  const spark = a => { const ar = area(a, 60, 20, 0); return `<svg width="60" height="20" viewBox="0 0 60 20"><path d="${ar.line}" fill="none" stroke="#6366F1" stroke-width="1.6"/></svg>`; };
-  $("#demoRows").innerHTML = ROWS.map((r,i) => `<tr data-row="${i}" class="${r.lumen?"hl-row":""}">
+  const spark = a => { const ar = area(a, 60, 20, 0); return `<svg width="60" height="20" viewBox="0 0 60 20" aria-hidden="true"><path d="${ar.line}" fill="none" stroke="#6366F1" stroke-width="1.6"/></svg>`; };
+  lumenRow();
+  const f = S.filter || "all";
+  const keep = r => f === "all" || (f === "mine" && r.own === "Jordan Reyes") || (f === "shared" && (r.st === "shared" || r.v > 0));
+  const rows = ROWS.map((r,i) => [r,i]).filter(([r]) => keep(r));
+  $$("#demoFilter button").forEach(b => { const on = b.dataset.f === f; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+  const lbl = {all:"most recent", mine:"owned by you", shared:"shared with prospects"}[f];
+  $("#demoFoot").innerHTML = `<span>Showing ${rows.length} ${lbl} · 12 active demos in your workspace</span><span class="sp"></span><span style="color:var(--faint)">Sample workspace</span>`;
+  if (!rows.length){ $("#demoRows").innerHTML = `<tr class="empty-row"><td colspan="6">No demos match this filter yet.</td></tr>`; return; }
+  $("#demoRows").innerHTML = rows.map(([r,i]) => `<tr data-row="${i}" class="${r.lumen?"hl-row":""}">
     <td><div class="pros">${r.lumen ? `<span class="plogo" style="background:#fff;border:1px solid var(--line)">${logo(S.logo,26)}</span>` : `<span class="plogo" style="background:${r.c}">${initials(r.n)}</span>`}<div><b>${esc(r.lumen?S.name:r.n)}</b><small>${r.s}</small></div></div></td>
     <td><span class="st ${r.st}"><i></i>${r.stl}</span></td>
     <td class="hide-md">${r.own}</td><td>${r.last}</td>
     <td><div class="views">${r.v ? spark(r.sp) + `<b>${r.v}</b>` : '<span style="color:var(--faint)">—</span>'}</div></td>
-    <td style="text-align:right"><button class="btn sm ${r.lumen?"pri":"rowact"}">${r.lumen?"Continue building":"Open"}</button></td></tr>`).join("");
+    <td style="text-align:right"><button class="btn sm ${r.lumen?"pri":"rowact"}" aria-label="${r.lumen?"Continue building":"Open"} ${esc(r.lumen?S.name:r.n)} demo">${r.lumen?"Continue building":"Open"}</button></td></tr>`).join("");
 }
 function fill(t, p){
   const vals = {first_name:p.first, plan_name:S.plan, company:S.name, match:S.match, enroll_by:"December 5"};
@@ -1300,20 +1359,27 @@ function highlight(scroll = true, force = false){
   if (el && scroll){ const st = $(".pstage"), r = el.getBoundingClientRect(), sr = st.getBoundingClientRect(); st.scrollTo({top: st.scrollTop + r.top - sr.top - (sr.height - r.height)/2, behavior:"smooth"}); }
 }
 function openPresent(){
+  const pn = $(".pbar .pname"); if (pn) pn.textContent = `${S.name} · Keystone Participant Web`;
   S.presenting = true; $("#toast").classList.remove("on"); $("#present").classList.add("on"); S.pStep = 0;
   renderStage(); renderNotes(); highlight();
   t0 = Date.now(); clearInterval(timer);
   timer = setInterval(() => { const s = Math.floor((Date.now()-t0)/1000); $("#ptime").textContent = String(Math.floor(s/60)).padStart(2,"0") + ":" + String(s%60).padStart(2,"0"); }, 1000);
 }
 function closePresent(){ lastTab = null; closeQR(); S.presenting = false; $("#present").classList.remove("on"); clearInterval(timer); $("#stage").innerHTML = ""; renderPreview(); }
-function pGo(i){ const n = pSteps().length; if (i >= n){ closePresent(); go("share"); toast("Demo complete. Share a link while it's fresh."); return; } S.pStep = Math.max(0, i); renderNotes(); highlight(); }
+function pGo(i){ const n = pSteps().length; if (i >= n){ S.presented = true; closePresent(); renderDash(); go("share"); toast("Demo complete. Share a link while it's fresh."); return; } S.pStep = Math.max(0, i); renderNotes(); highlight(); }
 
 /* ---------- Share ---------- */
 function renderShare(){
+  const co = S.name.split(" ")[0];
+  $("#shareSub").textContent = `Send ${co} a live link to the tailored demo and see what they engage with.`;
+  $("#swPersonas").textContent = S.personas.map(p => p.first).join(", ");
+  $("#analytics").classList.toggle("empty", !S.shared);
+  $("#insight").classList.toggle("gone", !S.shared || S.insightOff);
+  $("#insUndo").classList.toggle("on", S.shared && S.insightOff);
+  if (S.copied && !S.shared){ $("#anEmptyH").textContent = "Link copied. Waiting for the first view"; $("#anEmptyP").textContent = `Views from ${co} will appear here as people open the demo. Want to see what this looks like a couple of weeks in?`; }
   const v = [0,0,3,5,2,0,1,4,2,0,0,3,2,1], mx = Math.max(...v);
   $("#bars").innerHTML = v.map((x,i) => `<div class="${x?"":"z"}" style="height:${x? x/mx*100 : 3}%;animation-delay:${i*30}ms" title="${x} views"></div>`).join("");
-  const d0 = new Date(2026, 9, 31);
-  $("#bx").innerHTML = v.map((_,i) => { const d = new Date(d0); d.setDate(d0.getDate()+i); return `<span>${i%2 ? "" : (d.getMonth()+1) + "/" + d.getDate()}</span>`; }).join("");
+  $("#bx").innerHTML = v.map((_,i) => `<span>${i%2 ? "" : "Day " + (i+1)}</span>`).join("");
   const at = [["Retirement projection","2m 40s",100],["Fund allocation & fees","1m 30s",56],["Contributions & match","1m 05s",41],["Enrollment email","0m 32s",20],["Balance overview","0m 25s",16]];
   $("#attn").innerHTML = at.map(a => `<div><span>${a[0]}</span><span class="tr"><i style="width:${a[2]}%"></i></span><b>${a[1]}</b></div>`).join("");
   const vw = [["Dana Whitfield","Head of People",9,"2h ago","#0F8B74"],["Marcus Lee","CFO",5,"Yesterday","#6366F1"],["Elena Brooks","Benefits Manager",5,"3d ago","#D97706"],["Benefits committee","Forwarded link",4,"4d ago","#98A2B3"]];
@@ -1555,7 +1621,8 @@ document.addEventListener("click", e => {
   const q = e.target.closest("[data-qr]"); if (q){ openQR(); return; }
 });
 $$(".tabs button").forEach(b => b.addEventListener("click", () => tab(b.dataset.tab)));
-$("#demoRows").addEventListener("click", e => { const tr = e.target.closest("tr"); if (!tr) return; const r = ROWS[+tr.dataset.row]; if (r.lumen) go("builder"); else toast(`Opens the ${esc(r.n)} demo. This prototype focuses on Lumen Biotech.`); });
+$("#demoFilter").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (!b) return; S.filter = b.dataset.f; renderDash(); });
+$("#demoRows").addEventListener("click", e => { const tr = e.target.closest("tr"); if (!tr) return; const r = ROWS[+tr.dataset.row]; if (r.lumen) go("builder"); else toast(`${esc(r.n)} is a sample row. This prototype is built around the ${esc(S.name)} demo.`); });
 $("#newDemo").addEventListener("click", () => { go("builder"); tab("brand"); toast("New demo started for Lumen Biotech"); });
 $("#pullBrand").addEventListener("click", pullBrand);
 $("#genBtn").addEventListener("click", generate);
@@ -1605,9 +1672,13 @@ $("#pNext").addEventListener("click", () => pGo(S.pStep + 1));
 $("#pPrev").addEventListener("click", () => pGo(S.pStep - 1));
 $("#pSteps").addEventListener("click", e => { const b = e.target.closest("[data-ps]"); if (b) pGo(+b.dataset.ps); });
 $("#pPersona").addEventListener("click", e => { const b = e.target.closest("[data-pp]"); if (!b) return; S.active = +b.dataset.pp; renderStage(); renderNotes(); highlight(); });
-$("#copyBtn").addEventListener("click", () => { try { navigator.clipboard.writeText("https://stageiron.app/d/lumen-biotech-7kq2").catch(() => {}); } catch(_){} toast("Link copied. Views will show up here."); });
+$("#copyBtn").addEventListener("click", () => { try { navigator.clipboard.writeText("https://stageiron.app/d/lumen-biotech-7kq2").catch(() => {}); } catch(_){} S.copied = true; renderShare(); toast("Link copied. Views will show up here."); });
+$("#anPreview").addEventListener("click", () => { S.shared = true; renderShare(); renderDash(); toast("Showing sample engagement for the first 14 days (illustrative)"); });
+$("#insDismiss").addEventListener("click", () => { S.insightOff = true; renderShare(); });
+$("#insUndoBtn").addEventListener("click", () => { S.insightOff = false; renderShare(); });
+$("#expSel").addEventListener("change", e => toast(`Link now expires: ${esc(e.target.value.toLowerCase())}`));
 $("#draftFU").addEventListener("click", () => toast(SPARK + " Follow-up drafted with a fee comparison for Marcus Lee (prototype)"));
-$$(".setrow .sw-t").forEach(b => b.addEventListener("click", () => b.classList.toggle("on")));
+$$(".setrow .sw-t").forEach(b => b.addEventListener("click", () => { const on = b.classList.toggle("on"); b.setAttribute("aria-pressed", on); toast(`${esc(b.getAttribute("aria-label"))}: ${on ? "on" : "off"}`); }));
 document.addEventListener("keydown", e => {
   if (tour.on){ if (e.key === "Escape") endTour(); return; }
   if ($("#qrModal").classList.contains("on")){ if (e.key === "Escape") closeQR(); return; }
@@ -1655,7 +1726,7 @@ const STEPS = [
    body:"Show both at once. They stay in sync: tap a tab on the phone or a section on the desktop and the other follows. The talk track adds a line for the mobile moment.", status:"Syncing the two screens",
    run:async () => { await sleep(900); const t = $("#pPhone [data-mtab=invest]"); if (t) t.click(); await sleep(1400); const n = $('#stage .k-nav [data-kn="proj"]'); if (n) n.click(); await sleep(1300); await openQR(); await sleep(400); },
    then:"#qrModal .qr-modal", thenBody:"Then put it in their hands. Anyone in the room scans the code and their phone follows your screen live. (The connection is simulated in this prototype.)"},
-  {pre:() => { if (S.presenting) closePresent(); go("share"); }, target:"#analytics", title:"Share it, and see what lands",
+  {pre:() => { if (S.presenting) closePresent(); S.shared = true; S.insightOff = false; go("share"); }, target:"#analytics", title:"Share it, and see what lands",
    body:"Send a tracked link after the meeting. See who viewed, what they lingered on, and who they forwarded it to. (Sample data.)",
    then:"#insight", thenBody:"AI turns engagement into a next step. The CFO lingered on fees, so follow up with a fee comparison."}
 ];

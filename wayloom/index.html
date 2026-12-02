@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#F4F5F8; --panel:#fff; --ink:#0E1424; --ink2:#2B3345; --muted:#5D6678; --faint:#8C95A6;
+  --bg:#F4F5F8; --panel:#fff; --ink:#0E1424; --ink2:#2B3345; --muted:#5D6678; --faint:#6E7686;
   --line:#E4E7EC; --line2:#EEF0F4; --brand:#3346D3; --brand-soft:#EEF0FF; --night:#111733; --teal:#0D9488; --teal-soft:#E6F7F5; --teal-line:#B5E6DF;
   --ai:#6E45E2; --ai-soft:#F4F0FF; --ai-line:#DDD3FF;
   --ok:#067647; --ok-bg:#ECFDF3; --ok-line:#ABEFC6;
@@ -69,7 +69,7 @@ svg.i.xs{width:11px;height:11px;stroke-width:2.2}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 
 /* workspace */
-.work{display:flex;flex-direction:column;min-width:0;min-height:0;position:relative}
+.work{display:flex;flex-direction:column;min-width:0;min-height:0;position:relative;overflow:clip}
 .head{background:var(--panel);border-bottom:1px solid var(--line);padding:14px 20px 0}
 .h1row{display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap}
 .h1row h1{font-size:20px;letter-spacing:-.02em;margin:0;font-weight:650;line-height:1.25}
@@ -367,7 +367,7 @@ svg.i.xs{width:11px;height:11px;stroke-width:2.2}
 .exnotes b{color:#5EEAD4;font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-right:8px}
 .exfoot{display:flex;align-items:center;gap:14px;padding:16px 28px 22px}
 .dots{flex:1;display:flex;gap:6px}
-.dots button{all:unset;cursor:pointer;flex:1;display:flex;flex-direction:column;gap:6px;font-size:11px;color:#6B76A6;min-width:0}
+.dots button{all:unset;cursor:pointer;flex:1;display:flex;flex-direction:column;gap:6px;font-size:11px;color:#8590BD;min-width:0}
 .dots button i{height:4px;border-radius:9px;background:rgba(255,255,255,.12);display:block;transition:background .3s}
 .dots button.done i{background:rgba(94,234,212,.5)}
 .dots button.on i{background:#5EEAD4}
@@ -405,7 +405,7 @@ svg.i.xs{width:11px;height:11px;stroke-width:2.2}
 .credit{position:fixed;left:76px;bottom:14px;z-index:20;font-size:11.5px;color:var(--muted);background:rgba(255,255,255,.9);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:999px;padding:5px 11px;box-shadow:var(--shadow);text-decoration:none}
 .credit b{color:var(--ink);font-weight:600}
 .credit:hover{color:var(--ink)}
-.illus{position:fixed;right:16px;bottom:14px;z-index:20;font-size:11.5px;color:var(--warn);background:rgba(255,250,235,.95);border:1px solid var(--warn-line);border-radius:999px;padding:5px 11px}
+.illus{display:none;position:fixed;right:16px;bottom:14px;z-index:20;font-size:11.5px;color:var(--warn);background:rgba(255,250,235,.95);border:1px solid var(--warn-line);border-radius:999px;padding:5px 11px}
 
 @media (max-width:1280px){
   :root{--lw:146px;--cw:182px}
@@ -428,18 +428,118 @@ svg.i.xs{width:11px;height:11px;stroke-width:2.2}
   .dots button span{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* ---- final build additions ---- */
+.app{grid-template-columns:60px minmax(0,1fr)}
+.lbl-ex-s,.cr-s{display:none}
+.credit{left:76px;right:auto}
+.rail button:focus-visible{outline:2px solid #5EEAD4;outline-offset:2px}
+.pcard2{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff;box-shadow:var(--shadow);display:grid;gap:8px}
+.pcard2 .hd{display:flex;align-items:center;gap:10px}
+.pcard2 .hd b{display:block;font-size:13.5px}
+.pcard2 .hd span{font-size:12px;color:var(--muted)}
+.pcard2 .hd .av{color:#fff;font-weight:700}
+.pcard2 .acts{display:flex;gap:6px;flex-wrap:wrap}
+.pcard2 .acts .btn{padding:4px 9px;font-size:12px}
+.pcard2.cur{border-color:#B8C0FF;box-shadow:0 0 0 3px rgba(51,70,211,.08)}
+.libitem{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:8px;width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:12.5px;font-weight:550;transition:all .15s}
+.libitem:hover{border-color:#B8C0FF;background:#FAFBFF}
+.libitem:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.libitem small{margin-left:auto;color:var(--faint);font-weight:500;white-space:nowrap}
+.setrow2{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line2)}
+.setrow2:last-child{border-bottom:0}
+.setrow2 div{flex:1}.setrow2 b{display:block;font-weight:600;font-size:13px}.setrow2 small{color:var(--muted);font-size:12px}
+.tg{all:unset;cursor:pointer;width:36px;height:20px;border-radius:999px;background:#D0D5DD;position:relative;flex:none;transition:background .2s}
+.tg::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:transform .2s var(--ease)}
+.tg[aria-pressed="true"]{background:var(--teal)}
+.tg[aria-pressed="true"]::after{transform:translateX(16px)}
+.tg:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+body.no-aiopp .card.aiopp{display:none}
+body.no-conf .conf,body.no-conf .ins .meter{display:none!important}
+body.calm *{animation:none!important;transition:none!important}
+.fbox{width:min(600px,100%)}
+.fhero{padding:30px 30px 22px;background:radial-gradient(120% 120% at 90% 0%,#1D2660 0%,#0B1026 70%);color:#E7EAF6}
+.fhero .fk{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:#5EEAD4}
+.fhero h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:34px;line-height:1.1;margin:12px 0 12px;color:#fff;letter-spacing:-.01em}
+.fhero h2 em{color:#A5B4FC}
+.fhero p{margin:0;font-size:14px;line-height:1.6;color:#C3C9E4}
+.fhero b{color:#fff}
+@media (max-width:720px){
+  body{font-size:13px}
+  .app{grid-template-columns:minmax(0,1fr);grid-template-rows:52px minmax(0,1fr) auto}
+  .rail{grid-row:3;grid-column:1;flex-direction:row;justify-content:space-around;padding:6px 8px calc(6px + env(safe-area-inset-bottom));gap:0;border-top:1px solid #1E2547}
+  .rail .logo,.rail .sp,.rail .me{display:none}
+  .rail button{width:44px;height:40px}
+  .top{grid-column:1;padding:0 10px;gap:6px}
+  .top .wordmark{font-size:15px}
+  .crumbs{display:none}
+  .lbl-tour,.lbl-share,.lbl-ex{display:none}
+  .lbl-ex-s{display:inline}
+  #btnTour,#btnShare{padding:7px 9px}
+  .work{grid-column:1}
+  .head{padding:12px 12px 0}
+  .h1row{flex-direction:column;gap:10px;flex-wrap:nowrap}
+  .h1row>div:first-child{width:100%}
+  .h1row h1{font-size:18px}
+  .meta{gap:8px;font-size:12px}
+  .h1row .right{margin-left:0;width:100%}
+  #stateToggle{width:100%}
+  #stateToggle button{flex:1;justify-content:center}
+  .tools{flex-wrap:nowrap;overflow-x:auto;padding:10px 0 10px;margin:0 -12px;padding-left:12px;padding-right:12px;scrollbar-width:none}
+  .tools::-webkit-scrollbar{display:none}
+  .tools .spacer{display:none}
+  .vdiv{flex:none}
+  .banner{margin:10px 12px 0;flex-wrap:wrap}
+  .banner p{flex-basis:100%}
+  .hlbar{margin:10px 12px 0}
+  .scroll{padding:10px 10px 56px}
+  :root{--lw:104px;--cw:196px}
+  .lab{padding:10px 8px}
+  .lab .d{display:none}
+  .lab .ic{display:none}
+  .corner{padding:10px 8px}
+  .drawer{position:fixed;top:52px;bottom:calc(52px + env(safe-area-inset-bottom));left:0;right:0;width:auto;max-width:none;z-index:45;border-left:0}
+  .modal{padding:0;align-items:end}
+  .mbox{width:100%!important;max-height:calc(100dvh - 24px);border-radius:18px 18px 0 0}
+  .mh{padding:14px 16px;align-items:flex-start}
+  .mf{padding:10px 16px calc(10px + env(safe-area-inset-bottom));flex-wrap:wrap}
+  .mf .fine{flex-basis:100%;order:-1}
+  .dgrid{grid-template-columns:1fr;overflow:auto}
+  .notes{border-right:0;border-bottom:1px solid var(--line2);max-height:46vh}
+  .exps{grid-template-columns:1fr 1fr}
+  .linkrow{flex-wrap:wrap}
+  .exh{padding:12px 14px;gap:8px;flex-wrap:wrap}
+  .exh .t{display:none}
+  .exbody{grid-template-columns:1fr!important;padding:8px 18px 12px!important;gap:16px!important;align-items:start}
+  .exl h2{font-size:32px;margin:10px 0 12px}
+  .exl p{font-size:15px}
+  .strip{grid-template-columns:repeat(3,1fr);margin-top:18px}
+  .exc .big{font-size:26px}
+  .exnotes{margin:0 18px!important;max-height:24vh;overflow:auto}
+  .exfoot{padding:10px 14px calc(12px + env(safe-area-inset-bottom));gap:8px}
+  .dots{min-width:0;gap:4px}
+  #exNotesBtn{padding:0 10px}
+  .exfoot .credit{display:none}
+  #exNext{margin-left:auto}
+  .tcard,.tcard.wide{width:calc(100vw - 24px)}
+  .credit{display:none}
+  .cr-l{display:none}.cr-s{display:inline}
+  .explain .credit{display:none}
+  .toast{bottom:66px;max-width:calc(100vw - 24px)}
+  .fhero{padding:24px 20px 18px}.fhero h2{font-size:28px}
+}
 </style>
 </head>
 <body>
 <div class="app">
   <nav class="rail" aria-label="Main">
     <div class="logo" title="Wayloom"><svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 20c4 0 4-8 8-8s4 8 8 8 4-6 6-7" stroke="#5EEAD4" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="13" cy="12" r="2.2" fill="#A5B4FC"/></svg></div>
-    <button class="on" title="Journey maps" aria-label="Journey maps" data-i="map"></button>
-    <button title="Insights" aria-label="Insights" data-i="spark" id="railIns"></button>
-    <button title="Personas" aria-label="Personas" data-i="users"></button>
-    <button title="Library" aria-label="Library" data-i="layers"></button>
+    <button class="on" title="Journey maps" aria-label="Journey maps" data-i="map" data-panel="maps"></button>
+    <button title="AI insights" aria-label="AI insights" data-i="spark" id="railIns" data-panel="ins"></button>
+    <button title="Personas" aria-label="Personas" data-i="users" data-panel="personas"></button>
+    <button title="Teams &amp; systems library" aria-label="Teams and systems library" data-i="layers" data-panel="library"></button>
     <div class="sp"></div>
-    <button title="Settings" aria-label="Settings" data-i="sliders"></button>
+    <button title="Map settings" aria-label="Map settings" data-i="sliders" data-panel="settings"></button>
     <div class="me" title="Dana Whitaker">DW</div>
   </nav>
 
@@ -455,9 +555,9 @@ svg.i.xs{width:11px;height:11px;stroke-width:2.2}
     <div class="faces" aria-label="Collaborators">
       <span style="background:#7C3AED">DW</span><span style="background:#0D9488">PN</span><span style="background:#EA580C">KM</span><span style="background:#475467">+4</span>
     </div>
-    <button class="btn btn-ghost" id="btnTour"><svg class="i" data-i="compass"></svg><span>Take the tour</span></button>
+    <button class="btn btn-ghost" id="btnTour" aria-label="Take the tour"><svg class="i" data-i="compass"></svg><span class="lbl-tour">Take the tour</span></button>
     <button class="btn" id="btnShare" aria-label="Share"><svg class="i" data-i="share"></svg><span class="lbl-share">Share</span></button>
-    <button class="btn btn-primary" id="btnExplain"><svg class="i" data-i="play" style="fill:currentColor"></svg>Explain my process</button>
+    <button class="btn btn-primary" id="btnExplain"><svg class="i" data-i="play" style="fill:currentColor"></svg><span class="lbl-ex">Explain my process</span><span class="lbl-ex-s">Explain</span></button>
   </header>
 
   <main class="work" id="work">
@@ -587,8 +687,19 @@ svg.i.xs{width:11px;height:11px;stroke-width:2.2}
 </div>
 
 <div class="toast" id="toast"><span class="ok"><svg class="i xs" data-i="check" style="color:#fff"></svg></span><span id="toastTxt"></span></div>
-<a class="credit" id="credit" href="https://hartzell.design" target="_blank" rel="noopener">Prototype by <b>Hartzell Design</b> · Wayloom is a concept product</a>
-<span class="illus">*All companies, people and figures are fictional and illustrative</span>
+<a class="credit" id="credit" href="https://hartzell.design" target="_blank" rel="noopener">Prototype by <b>Hartzell Design</b> · <span class="cr-l">*Fictional company, people and figures</span><span class="cr-s">Fictional data</span></a>
+
+<!-- Finale -->
+<div class="modal" id="finale" aria-hidden="true">
+  <div class="mbox fbox" role="dialog" aria-modal="true" aria-labelledby="finH">
+    <div class="fhero">
+      <div class="fk"><svg class="i s" data-i="spark"></svg>That's the tour</div>
+      <h2 id="finH">Map it, understand it, <em>explain it,</em> improve it.</h2>
+      <p>Wayloom is a product concept designed and prototyped by <b>Hartzell Design</b>, an AI product design studio. Harborline Financial and everyone in it are fictional, and the AI in this prototype is scripted.</p>
+    </div>
+    <div class="mf"><span class="fine">Try it yourself: click any step, switch to the future state, or draft a map from notes.</span><button class="btn" data-close>Keep exploring</button><a class="btn btn-primary" href="https://hartzell.design" target="_blank" rel="noopener" style="text-decoration:none">Work with Hartzell Design →</a></div>
+  </div>
+</div>
 <script>
 (() => {
 "use strict";
@@ -859,6 +970,7 @@ const gList = (g, k) => FUT() ? g["f" + k] : g[k];
 const total = () => STAGES.reduce((a, g) => a + gDays(g), 0);
 const fmtD = d => (d < 1 ? "<1" : (Math.round(d * 10) / 10)) + (d === 1 ? " day" : " days");
 const persona = () => PERSONAS.find(p => p.id === st.persona);
+const TEAMS_N = new Set(STAGES.flatMap(g => [...g.front, ...g.back])).size;
 function emoOf(s, view = st.view, per = st.persona) {
   let v = view === "future" ? (s.fe ?? s.e) : s.e;
   const p = PERSONAS.find(x => x.id === per);
@@ -1041,10 +1153,10 @@ function openDrawer(kick, title, body) {
   $("#dKick").innerHTML = kick; $("#dTitle").textContent = title; $("#dBody").innerHTML = body;
   $("#drawer").classList.add("open"); $("#drawer").setAttribute("aria-hidden", "false"); $("#dBody").scrollTop = 0;
 }
-function closeDrawer() { $("#drawer").classList.remove("open"); $("#drawer").setAttribute("aria-hidden", "true"); st.drawer = null; if (st.sel) { st.sel = null; render(); } }
-function refreshDrawer() { if (st.drawer && st.drawer.startsWith("step:")) stepDrawer(st.drawer.slice(5)); }
+function closeDrawer() { railOn("maps"); $("#drawer").classList.remove("open"); $("#drawer").setAttribute("aria-hidden", "true"); st.drawer = null; if (st.sel) { st.sel = null; render(); } }
+function refreshDrawer() { if (st.drawer && st.drawer.startsWith("step:")) stepDrawer(st.drawer.slice(5)); else if (st.drawer === "panel:personas" || st.drawer === "panel:library") openPanel(st.drawer.slice(6)); }
 
-function openStep(id) { st.sel = id; st.drawer = "step:" + id; render(); stepDrawer(id); }
+function openStep(id) { railOn("maps"); st.sel = id; st.drawer = "step:" + id; render(); stepDrawer(id); }
 function stepDrawer(id) {
   const s = stepById(id), g = stageOf(s.s), i = sIdx(s.s), m = sM(s), was = s.m, per = PEOPLE[s.owner];
   const v = emoOf(s), labels = ["Time in step","Monthly volume","Drop-off / quality","Handoffs"], icons = ["clock","trend","alert","handoff"];
@@ -1066,10 +1178,10 @@ function stepDrawer(id) {
 }
 
 async function openInsights() {
-  st.drawer = "ins"; st.sel = null;
+  st.drawer = "ins"; st.sel = null; railOn("ins");
   const head = `${ic("spark","s")} Wayloom AI`;
   if (!st.insSeen) {
-    openDrawer(head, "AI insights", `<div class="sec"><div class="scanning"><span class="spin"></span><span id="scanTxt">Reading 10 steps, 9 teams and 49 notes…</span></div></div>`);
+    openDrawer(head, "AI insights", `<div class="sec"><div class="scanning"><span class="spin"></span><span id="scanTxt">Reading 10 steps, ${TEAMS_N} teams and 49 notes…</span></div></div>`);
     const msgs = ["Measuring time in each stage…","Tracing handoffs across team lanes…","Matching pain points to call summaries…","Scoring confidence…"];
     for (const m of msgs) { await wait(450); if (st.drawer !== "ins") return; const e = $("#scanTxt"); if (e) e.textContent = m; }
     await wait(350); if (st.drawer !== "ins") return;
@@ -1091,6 +1203,48 @@ async function openInsights() {
   });
   b += `</div></div><div class="sec"><p style="font-size:12px;color:var(--faint)">Confidence reflects how much evidence supports each finding: High ≥85%, Medium 70–84%, Low below 70%. Figures are illustrative.</p></div>`;
   if (st.drawer === "ins") openDrawer(head, "AI insights", b);
+}
+
+
+/* ---------------- RAIL PANELS ---------------- */
+function railOn(k) { $$(".rail [data-panel]").forEach(b => { const on = b.dataset.panel === (k || "maps"); b.classList.toggle("on", on); if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); }); }
+function openPanel(k) {
+  if (k === "ins") { openInsights(); return; }
+  if (k === "maps") k = "mapsList";
+  st.sel = null; st.drawer = "panel:" + k; railOn(k === "mapsList" ? "maps" : k);
+  let b = "";
+  if (k === "mapsList") {
+    b += `<div class="sec"><h4>Harborline Financial · Retirement journeys</h4><div class="lst">
+      <div class="pcard2 cur"><div class="hd">${av("dana")}<div><b>401(k) rollover</b><span>Journey Owner: Dana Whitaker · ${$("#statusTxt").textContent}</span></div></div>
+      <div style="font-size:12.5px;color:var(--muted)">6 stages · 10 steps · ${fmtD(STAGES.reduce((a, g) => a + g.days, 0))}* median today · 8 pain points</div>
+      <div class="acts"><button class="btn" data-pclose>${ic("eye","s")}Open map</button><button class="btn" data-pact="explain">${ic("play","s")}Explain it</button></div></div></div></div>`;
+    b += `<div class="sec"><h4>Start a new journey</h4><p style="font-size:12.5px;margin-bottom:10px">Paste workshop notes, a call transcript or an SOP and Wayloom drafts the stages, steps, teams and pain points for you to review.</p><button class="btn btn-ai" data-pact="draft">${ic("file","s")}Draft a map from notes</button></div>`;
+    b += `<div class="sec"><p style="font-size:12px;color:var(--faint)">This prototype includes one fully mapped journey. Harborline Financial is fictional.</p></div>`;
+    openDrawer(`${ic("map","s")} Journey maps`, "Your journeys", b);
+  } else if (k === "personas") {
+    b += `<div class="sec"><p style="font-size:12.5px">Personas come from research and call summaries. Pick one to see their quotes on every stage and their own emotion curve.</p></div><div class="sec"><div class="lst">`;
+    PERSONAS.filter(p => p.c).forEach(p => {
+      const low = STAGES.reduce((m, g, i) => (p.off[i] < p.off[m] ? i : m), 0);
+      b += `<div class="pcard2${st.persona === p.id ? " cur" : ""}"><div class="hd"><span class="av" style="background:${p.c};width:34px;height:34px;font-size:12px">${p.name[0]}</span><div><b>${esc(p.full)}</b><span>${esc(p.meta)}</span></div></div>
+        <div class="quote" style="--pc:${p.c}"><b>Hardest moment · ${esc(STAGES[low].name)}</b>“${esc(STAGES[low].q[p.id])}”</div>
+        <div class="acts"><button class="btn" data-persona-go="${p.id}">${ic("eye","s")}${st.persona === p.id ? "Showing on map" : "Show on map"}</button></div></div>`;
+    });
+    b += `</div></div><div class="sec"><button class="btn btn-ghost" data-persona-go="all">Back to all customers</button></div>`;
+    openDrawer(`${ic("users","s")} Personas`, "Who goes through this journey", b);
+  } else if (k === "library") {
+    const teams = {}, sys = {};
+    STAGES.forEach(g => { gList(g,"front").forEach(t => (teams[t] = teams[t] || {s:[], f:1}).s.push(g.id)); gList(g,"back").forEach(t => (teams[t] = teams[t] || {s:[], f:0}).s.push(g.id)); gList(g,"sys").forEach(t => (sys[t] = sys[t] || []).push(g.id)); });
+    const item = (kind, n, stages, tag) => `<button class="libitem" data-lib="${esc(kind + ":" + n)}">${tag}${esc(n)}<small>${stages.length} stage${stages.length > 1 ? "s" : ""}</small></button>`;
+    b += `<div class="sec"><p style="font-size:12.5px">Every team and system on this map${FUT() ? " (future state)" : ""}. Click one to highlight the stages it touches.</p></div>`;
+    b += `<div class="sec"><h4>Teams · ${Object.keys(teams).length}</h4><div class="lst">${Object.entries(teams).map(([n, o]) => item("team", n, o.s, `<span class="tag ${o.f ? "fr" : "bk"}" style="padding:2px 6px">${o.f ? "Front" : "Back"}</span>`)).join("")}</div></div>`;
+    b += `<div class="sec"><h4>Systems · ${Object.keys(sys).length}</h4><div class="lst">${Object.entries(sys).map(([n, a]) => item("sys", n, a, `<span class="tag sy" style="padding:2px 6px">sys</span>`)).join("")}</div></div>`;
+    openDrawer(`${ic("layers","s")} Library`, "Teams & systems", b);
+  } else if (k === "settings") {
+    const row = (id, t, d, on) => `<div class="setrow2"><div><b>${t}</b><small>${d}</small></div><button class="tg" data-set="${id}" aria-pressed="${on}" aria-label="${t}"></button></div>`;
+    b += `<div class="sec"><h4>Map display</h4>${row("aiopp","AI-suggested ideas","Show AI suggestions in the Opportunities lane",!document.body.classList.contains("no-aiopp"))}${row("conf","Confidence scores","Show AI confidence on drafts and insights",!document.body.classList.contains("no-conf"))}${row("calm","Reduce motion","Turn off map and slide animations",document.body.classList.contains("calm"))}</div>`;
+    b += `<div class="sec"><h4>About this prototype</h4><p style="font-size:12.5px">Wayloom is a product concept by Hartzell Design. The AI is scripted, sharing and exports are visual only, and Harborline Financial, its people and its figures are fictional.</p></div>`;
+    openDrawer(`${ic("sliders","s")} Settings`, "Map settings", b);
+  }
 }
 
 /* ---------------- DRAFT FROM NOTES ---------------- */
@@ -1127,7 +1281,7 @@ async function runDraft() {
     await wait(260);
     row.innerHTML = `<span class="ok">${ic("check","xs")}</span>${steps[k]}`;
   }
-  const counts = [["6","Stages"],["10","Customer steps"],["9","Teams"],["8","Pain points"]];
+  const counts = [["6","Stages"],["10","Customer steps"],[String(TEAMS_N),"Teams"],["8","Pain points"]];
   out.insertAdjacentHTML("beforeend", `<div class="counts">${counts.map(c => `<div><b data-to="${c[0]}">0</b><span>${c[1]}</span></div>`).join("")}</div><div id="outline"></div>`);
   for (let n = 1; n <= 10; n++) { $$(".counts b").forEach(b => b.textContent = Math.round(+b.dataset.to * n / 10)); await wait(40); }
   for (let i = 0; i < STAGES.length; i++) {
@@ -1208,12 +1362,12 @@ function renderSlide() {
     const tot = total(), mx = Math.max(...STAGES.map(gDays));
     html = `<div class="exl slide"><div class="exk">Journey walkthrough <span class="pillx">${f ? "Future state" : "Current state"}</span></div>
       <h2>${f ? "Where the rollover journey is <em>headed.</em>" : "How a 401(k) rollover <em>really</em> works at Harborline."}</h2>
-      <p>${f ? "Same customer, same goal. We take on the chasing, money moves electronically where it can, and the customer can see every step." : "Six stages, nine teams and a lot of waiting. Here's what the customer goes through, stage by stage, and where it breaks."}</p>
+      <p>${f ? "Same customer, same goal. We take on the chasing, money moves electronically where it can, and the customer can see every step." : `Six stages, ${TEAMS_N} teams and a lot of waiting. Here's what the customer goes through, stage by stage, and where it breaks.`}</p>
       <div class="strip">${STAGES.map(g => `<div><b>${esc(g.name)}</b><span>${fmtD(gDays(g))}*</span><i class="${!f && gDays(g) / tot > .25 ? "hot" : ""}" style="width:${Math.max(8, gDays(g) / mx * 100)}%"></i></div>`).join("")}</div></div>
       <div class="excards slide" style="animation-delay:.1s">
         <div class="exc"><div class="l">${ic("clock","s")}Median end-to-end</div><div class="big">${fmtD(tot)}<small>${f ? "was 23 days" : "per rollover"}*</small></div></div>
         <div class="exc"><div class="l">${ic("alert","s")}Pain points</div><div class="big">${f ? "1" : "8"}<small>${f ? "open · 7 resolved or reduced" : "logged across 6 stages"}</small></div></div>
-        <div class="exc"><div class="l">${ic("handoff","s")}Handoffs on a typical rollover</div><div class="big">${f ? "4" : "14"}<small>${f ? "was 14" : "across 9 teams"}*</small></div></div></div>`;
+        <div class="exc"><div class="l">${ic("handoff","s")}Handoffs on a typical rollover</div><div class="big">${f ? "4" : "14"}<small>${f ? "was 14" : `across ${TEAMS_N} teams`}*</small></div></div></div>`;
     note = "Set the scene: a rollover is how Harborline wins new assets, so every lost day is a risk. Then walk the stages left to right.";
   } else if (id === "wrap") {
     html = `<div class="exl slide"><div class="exk">The ask</div><h2>Three moves get us from <em>23 days to about 6.</em>*</h2>
@@ -1249,7 +1403,7 @@ function exGo(d) { const n = st.ex + d; if (n < 0) return; if (n >= SLIDES.lengt
 function toast(t) { $("#toastTxt").textContent = t; const e = $("#toast"); e.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(() => e.classList.remove("show"), 2600); }
 
 /* ---------------- TOUR ---------------- */
-function cleanAll() { closeModal("#draftModal"); closeModal("#sumModal"); closeModal("#shareModal"); closeExplain(); if ($("#drawer").classList.contains("open")) closeDrawer(); if (st.hl) clearHL(); }
+function cleanAll() { closeModal("#finale"); closeModal("#draftModal"); closeModal("#sumModal"); closeModal("#shareModal"); closeExplain(); if ($("#drawer").classList.contains("open")) closeDrawer(); if (st.hl) clearHL(); }
 async function ensureDraftBuilt() {
   if (!st.draft) {
     if (st.draftState === "idle") { openDraft(); runDraft(); }
@@ -1258,7 +1412,7 @@ async function ensureDraftBuilt() {
   }
 }
 const TOUR = [
-  {h:"Welcome to Wayloom", p:"Wayloom helps Journey Owners see, explain and improve the processes they own. This 2-minute tour uses a fictional fintech, Harborline Financial, and its 401(k) rollover journey.",
+  {h:"Welcome to Wayloom", t:null, p:"Wayloom helps Journey Owners and fintech teams see, explain and improve the processes they own. This 2-minute tour uses a fictional firm, Harborline Financial, and its 401(k) rollover journey. The AI is scripted.",
    go:() => { cleanAll(); if (st.view !== "current") setView("current"); if (st.persona !== "all") setPersona("all"); }},
   {h:"One map, every lane", t:"#scroll", p:"Stages run across the top with their median time. Swimlanes show what the customer does, how they feel, the channels they use, the teams on either side of the line of visibility, systems, pain points and opportunities.",
    go:() => { cleanAll(); $("#scroll").scrollTo({top:0,left:0}); }},
@@ -1299,6 +1453,7 @@ async function tourGo(i) {
   $("#tBack").disabled = i === 0; $("#tBack").style.visibility = i === 0 ? "hidden" : "visible";
   $("#tNext").disabled = false;
   $("#tNext").textContent = i === TOUR.length - 1 ? "Finish tour" : i === 0 ? "Start" : "Next";
+  $("#tSkip").textContent = i === 0 ? "Explore on my own" : "Skip tour";
   $("#tcard").classList.toggle("wide", !!T.wide);
   placeTour();
   $("#tcard").style.visibility = "visible";
@@ -1308,13 +1463,20 @@ function placeTour() {
   if (tI < 0) return;
   const T = TOUR[tI], hole = $("#hole"), card = $("#tcard"), vw = innerWidth, vh = innerHeight, cw = card.offsetWidth, chh = card.offsetHeight, pad = 6, gap = 16;
   const el = T.t && $(T.t);
-  if (!el) { hole.classList.add("none"); card.style.left = (vw - cw) / 2 + "px"; card.style.top = (vh - chh) / 2 + "px"; return; }
+  if (!el) { hole.classList.add("none"); card.style.left = Math.max(12, (vw - cw) / 2) + "px"; card.style.top = (vh - chh) / 2 + "px"; return; }
   const r = el.getBoundingClientRect();
   const R = {l:Math.max(4, r.left - pad), t:Math.max(4, r.top - pad), r:Math.min(vw - 4, r.right + pad), b:Math.min(vh - 4, r.bottom + pad)};
   hole.classList.remove("none");
   Object.assign(hole.style, {left:R.l + "px", top:R.t + "px", width:(R.r - R.l) + "px", height:(R.b - R.t) + "px"});
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   let L, Tp;
+  if (vw < 720) {
+    L = 12;
+    if (vh - R.b - gap >= chh + 64) Tp = R.b + gap;
+    else if (R.t - gap >= chh + 12) Tp = R.t - gap - chh;
+    else Tp = vh - chh - 64;
+    card.style.left = L + "px"; card.style.top = Math.max(12, Tp) + "px"; return;
+  }
   if (T.pos === "br") { L = vw - cw - 28; Tp = vh - chh - 60; }
   else if (vw - R.r - gap >= cw + 12) { L = R.r + gap; Tp = clamp(R.t, 12, vh - chh - 12); }
   else if (R.l - gap >= cw + 12) { L = R.l - gap - cw; Tp = clamp(R.t, 12, vh - chh - 12); }
@@ -1323,7 +1485,7 @@ function placeTour() {
   else { L = vw - cw - 28; Tp = vh - chh - 60; }
   card.style.left = L + "px"; card.style.top = Tp + "px";
 }
-function tourEnd() { tI = -1; $("#tour").classList.remove("on"); cleanAll(); st.notesOn = false; toast("Tour complete. Click any step, or try Draft from notes yourself."); }
+function tourEnd(finished) { const last = tI === TOUR.length - 1, wasFirst = tI === 0; tI = -1; $("#tour").classList.remove("on"); cleanAll(); st.notesOn = false; if (finished === true && last) openModal("#finale"); else if (!wasFirst) toast("Tour closed. Click any step, or restart it from Take the tour."); }
 function startTour() { tourGo(0); }
 
 /* ---------------- EVENTS ---------------- */
@@ -1344,12 +1506,18 @@ $("#stateToggle").addEventListener("click", e => { const b = e.target.closest("[
 $("#exToggle").addEventListener("click", e => { const b = e.target.closest("[data-view]"); if (b) setView(b.dataset.view); });
 $("#dClose").onclick = closeDrawer;
 $("#dBody").addEventListener("click", e => {
+  const pg = e.target.closest("[data-persona-go]"); if (pg) { setPersona(pg.dataset.personaGo); toast(pg.dataset.personaGo === "all" ? "Showing all customers" : `Showing ${persona().full} on the map`); return; }
+  const lb = e.target.closest("[data-lib]"); if (lb) { const [kind, ...rest] = lb.dataset.lib.split(":"), n = rest.join(":"); const gs = STAGES.filter(g => gList(g, kind === "sys" ? "sys" : "front").includes(n) || (kind === "team" && gList(g, "back").includes(n))).map(g => g.id); setHL(STEPS.filter(x => gs.includes(x.s)).map(x => x.id), (kind === "sys" ? "System · " : "Team · ") + n); return; }
+  const tg = e.target.closest("[data-set]"); if (tg) { const k = tg.dataset.set, cls = k === "calm" ? "calm" : "no-" + k; const on = document.body.classList.toggle(cls); tg.setAttribute("aria-pressed", k === "calm" ? on : !on); if (k === "calm") st.calm = on; return; }
+  const pc = e.target.closest("[data-pclose]"); if (pc) { closeDrawer(); return; }
+  const pa = e.target.closest("[data-pact]"); if (pa) { const a = pa.dataset.pact; closeDrawer(); if (a === "draft") openDraft(); else if (a === "explain") openExplain(0); return; }
   const h = e.target.closest("[data-hl]"); if (h) { const n = INSIGHTS[+h.dataset.hl]; setHL(n.steps, n.name); return; }
   const o = e.target.closest("[data-open]"); if (o) { openStep(o.dataset.open); return; }
   const f = e.target.closest("[data-fut]"); if (f) { const sg = SUGGEST[+f.dataset.fut]; setView("future"); setHL(sg.steps, "Future: " + OPPS.find(x => x.id === sg.o).t.slice(0, 30) + "…"); toast("Previewing in the future state"); }
 });
 $("#hlClear").onclick = clearHL;
-$("#btnInsights").onclick = openInsights; $("#railIns").onclick = openInsights;
+$("#btnInsights").onclick = openInsights;
+$$(".rail [data-panel]").forEach(b => b.addEventListener("click", () => { const k = b.dataset.panel; if (k === "maps" && !$("#drawer").classList.contains("open")) { openPanel("maps"); return; } if (b.classList.contains("on") && $("#drawer").classList.contains("open")) { closeDrawer(); return; } openPanel(k); }));
 $("#btnDraft").onclick = openDraft;
 $("#btnGen").onclick = () => { if ($("#btnGen").dataset.mode === "build") buildMap(); else runDraft(); };
 $("#srcChips").addEventListener("click", e => { const b = e.target.closest("[data-src]"); if (!b || st.draftState !== "idle") return; $$("#srcChips .chip").forEach(x => x.setAttribute("aria-pressed", x === b)); if (!/Workshop/.test(b.textContent)) toast("Prototype: every source uses the workshop sample"); });
@@ -1369,9 +1537,9 @@ $("#exDots").addEventListener("click", e => { const b = e.target.closest("[data-
 $("#exNotesBtn").onclick = () => { st.notesOn = !st.notesOn; renderSlide(); };
 $$(".modal").forEach(m => { m.addEventListener("click", e => { if (e.target === m || e.target.closest("[data-close]")) closeModal("#" + m.id); }); });
 $("#btnTour").onclick = startTour;
-$("#tNext").onclick = () => tI === TOUR.length - 1 ? tourEnd() : tourGo(tI + 1);
+$("#tNext").onclick = () => tI === TOUR.length - 1 ? tourEnd(true) : tourGo(tI + 1);
 $("#tBack").onclick = () => tI > 0 && tourGo(tI - 1);
-$("#tSkip").onclick = tourEnd;
+$("#tSkip").onclick = () => tourEnd(false);
 document.addEventListener("keydown", e => {
   if (tI >= 0) { if (e.key === "Escape") tourEnd(); else if (e.key === "ArrowRight" && !$("#tNext").disabled) $("#tNext").click(); else if (e.key === "ArrowLeft" && !$("#tBack").disabled) $("#tBack").click(); return; }
   if (st.exOpen) { if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); exGo(1); } else if (e.key === "ArrowLeft") exGo(-1); else if (e.key === "Escape") closeExplain(); return; }
@@ -1379,7 +1547,7 @@ document.addEventListener("keydown", e => {
 });
 let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { drawCurve(); placeTour(); }, 80); });
 if ("ResizeObserver" in window) new ResizeObserver(() => drawCurve()).observe($("#map"));
-if (/[?&]tour/.test(location.search)) setTimeout(startTour, 600 * SPEED);
+if (!/[?&]notour/.test(location.search)) setTimeout(startTour, 600 * SPEED);
 
 window.__demo = {st, openStep, openInsights, openDraft, runDraft, buildMap, openSummary, openExplain, closeExplain, setView, setPersona, startTour, tourGo, cleanAll, openShare, confirmFlag};
 })();
