@@ -54,7 +54,7 @@ svg{flex:none}
 .me .av{width:28px;height:28px;border-radius:50%;background:#2A3044;display:grid;place-items:center;font-size:11px;font-weight:650}
 .me small{display:block;color:#6B7385;font-size:11px}
 
-.main{display:grid;grid-template-rows:58px 1fr;min-width:0;min-height:0}
+.main{display:grid;grid-template-rows:58px 1fr auto;min-width:0;min-height:0;overflow:hidden}
 .top{display:flex;align-items:center;gap:12px;padding:0 22px;background:var(--panel);border-bottom:1px solid var(--line);min-width:0}
 .crumbs{display:flex;align-items:center;gap:8px;color:var(--muted);font-weight:500;white-space:nowrap;overflow:hidden}
 .crumbs b{color:var(--ink);font-weight:600}
@@ -342,12 +342,12 @@ input[type=range]{width:100%;accent-color:var(--ink);height:4px}
 .pbar .tm{font-family:"JetBrains Mono",monospace;font-size:12px;color:#9AA2B2}
 .pstage{overflow:auto;padding:22px;min-width:0}
 .pstage .frame{max-width:none;box-shadow:0 30px 80px -20px rgba(0,0,0,.6)}
-.pnotes{background:#0E1017;border-left:1px solid #1A1D27;color:#C9CED8;display:flex;flex-direction:column;min-height:0}
+.pnotes{background:#0E1017;border-left:1px solid #1A1D27;color:#C9CED8;display:flex;flex-direction:column;min-height:0;overflow:hidden}
 .pn-steps{display:flex;gap:4px;padding:14px 16px 0}
 .pn-steps button{flex:1;height:4px;border-radius:4px;background:#232736;border:0;padding:0}
 .pn-steps button.on{background:#A78BFA}
 .pn-steps button.done{background:#5B4BB5}
-.pn-b{flex:1;overflow:auto;padding:16px 18px}
+.pn-b{flex:1;min-height:0;overflow:auto;overflow-x:hidden;padding:16px 18px 12px;clip-path:inset(0)}
 .pn-b .k{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:#6B7385;margin-bottom:6px;display:flex;align-items:center;gap:8px}
 .pn-b h3{margin:0 0 14px;color:#fff;font-size:18px;font-weight:600;letter-spacing:-.015em}
 .pn-b ul{margin:0 0 18px;padding:0;list-style:none;display:grid;gap:10px}
@@ -419,10 +419,12 @@ input[type=range]{width:100%;accent-color:var(--ink);height:4px}
 .modal .mf2 small{color:var(--muted);font-size:12px}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);opacity:0;z-index:99;background:#0B0D12;color:#fff;padding:10px 16px;border-radius:11px;font-size:13px;font-weight:500;box-shadow:var(--shadow-lg);transition:all .3s var(--ease);pointer-events:none;display:flex;gap:8px;align-items:center}
 .toast.on{opacity:1;transform:translateX(-50%)}
-.credit{position:fixed;right:16px;bottom:14px;z-index:30;font-size:11.5px;color:var(--muted);background:rgba(255,255,255,.9);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:999px;padding:5px 11px;box-shadow:var(--shadow);text-decoration:none}
+.credit-bar{display:flex;justify-content:flex-end;align-items:center;padding:6px 16px;background:var(--panel);border-top:1px solid var(--line);min-width:0}
+.credit{font-size:11.5px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 11px;box-shadow:var(--shadow);text-decoration:none;flex:none}
 .credit b{color:var(--ink);font-weight:600}
-.present.on~.credit{z-index:41;background:rgba(14,16,23,.9);border-color:#262A36;color:#8890A0;right:356px}
-.present.on~.credit b{color:#fff}
+body:has(.present.on) .credit-bar{display:none}
+.pnotes .credit{align-self:stretch;margin:0;border-radius:0;border:0;border-top:1px solid #1A1D27;background:#0E1017;color:#8890A0;box-shadow:none;padding:8px 16px;text-align:right;position:relative;z-index:2}
+.pnotes .credit b{color:#fff}
 
 /* ---------- Phone: the participant app redrawn as a native iOS screen ---------- */
 .phone{width:300px;height:624px;flex:none;border-radius:50px;background:#0B0D12;padding:11px;position:relative;box-shadow:0 0 0 1.5px #343A4A,0 0 0 4px #0B0D12,0 0 0 5px #2A2F3D,0 44px 90px -28px rgba(16,24,40,.6)}
@@ -437,7 +439,7 @@ input[type=range]{width:100%;accent-color:var(--ink);height:4px}
 .ph-home{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);width:112px;height:5px;border-radius:3px;background:#0B0D12;z-index:4}
 .ph-head{flex:none;display:flex;align-items:center;gap:9px;padding:2px 16px 8px}
 .ph-head .nm{font-weight:700;font-size:13.5px;letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ph-head .pl{font-size:10.5px;color:#667085;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph-head .pl{font-size:10.5px;color:#667085;line-height:1.25;display:flex;flex-direction:column;white-space:normal;overflow:visible}
 .ph-head>div{min-width:0;flex:1}
 .ph-av{width:30px;height:30px;border-radius:50%;color:#fff;display:grid;place-items:center;font-size:11px;font-weight:650;flex:none}
 .ph-bell{width:30px;height:30px;border-radius:50%;background:#fff;display:grid;place-items:center;color:#475467;flex:none}
@@ -571,7 +573,6 @@ body.solo-on .solo .mapp{border-radius:0}
   .an-grid{grid-template-columns:1fr}
   .akpis{grid-template-columns:repeat(2,1fr)}
   .present{grid-template-columns:1fr 300px}
-  .present.on~.credit{right:316px}
   .hide-md{display:none!important}
   .top .pill{display:none}
 }
@@ -590,7 +591,7 @@ body.solo-on .solo .mapp{border-radius:0}
   .nav{flex:1;flex-direction:column;gap:3px;padding:6px 2px;justify-content:center;width:auto;font-size:10.5px}
   .nav .tx,.nav .ct{display:none!important}
   .nav .txs{display:block;white-space:nowrap}
-  .main{grid-template-rows:52px minmax(0,1fr)}
+  .main{grid-template-rows:52px minmax(0,1fr) auto}
   .top{padding:0 12px;gap:8px}
   .top .pill,.top .bl{display:none}
   .crumbs{font-size:13px}
@@ -625,10 +626,9 @@ body.solo-on .solo .mapp{border-radius:0}
   .present.sbs .pstage .frame{flex:none;align-self:stretch}
   .present.sbs .p-phone{position:static}
   .present.sbs .phone{zoom:1}
-  .pnotes{border-left:0;border-top:1px solid #1A1D27;max-height:44vh}
-  .present.on~.credit{display:none}
-  .credit{display:none;bottom:74px;right:10px;font-size:10.5px;padding:3px 9px}
-  body[data-view=dashboard] .credit{display:block}
+  .pnotes{border-left:0;border-top:1px solid #1A1D27;max-height:44vh;overflow:hidden}
+  .credit-bar{padding:5px 10px}
+  .credit{font-size:10.5px;padding:3px 9px}
   .tour-pop{width:calc(100vw - 24px)}
   .modal .hero{padding:22px 20px 16px}
   .modal h2{font-size:22px}.modal h2 .serif{font-size:25px}
@@ -904,6 +904,9 @@ body.solo-on .solo .mapp{border-radius:0}
         </div>
       </div>
     </section>
+    <div class="credit-bar">
+      <a class="credit" href="https://hartzell.design" target="_blank" rel="noopener">Prototype by <b>Hartzell Design</b></a>
+    </div>
   </div>
 </div>
 
@@ -927,10 +930,10 @@ body.solo-on .solo .mapp{border-radius:0}
   <aside class="pnotes" id="pnotes">
     <div class="pn-steps" id="pSteps"></div>
     <div class="pn-b" id="pBody"></div>
+    <a class="credit" href="https://hartzell.design" target="_blank" rel="noopener">Prototype by <b>Hartzell Design</b></a>
     <div class="pn-f"><button class="btn" id="pPrev">← Back</button><button class="btn go" id="pNext">Next →</button></div>
   </aside>
 </div>
-<a class="credit" href="https://hartzell.design" target="_blank" rel="noopener">Prototype by <b>Hartzell Design</b></a>
 
 <!-- Tour -->
 <div class="tour-spot" id="spot"></div>
@@ -1442,7 +1445,7 @@ function screenHTML(tab, device){
       <div class="m-cell"><span class="t">Add Social Security estimate</span>${CHEV}</div></div>`;
   }
   return `<div class="mapp" data-tab="${tab}">${device ? STATUS_BAR : ""}
-    <div class="ph-head">${logo(S.logo,28)}<div><div class="nm">${esc(S.name)}</div><div class="pl">Retirement · powered by Keystone</div></div>
+    <div class="ph-head">${logo(S.logo,28)}<div><div class="nm">${esc(S.name)}</div><div class="pl">Retirement<span>powered by Keystone</span></div></div>
       <span class="ph-bell"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></span><span class="ph-av" style="background:${p.color}">${ini(p)}</span></div>
     <div class="ph-body">${body}</div>
     <nav class="ph-tabs" aria-label="App tabs">${tabs.map(t => `<button data-mtab="${t.k}" class="${t.k === tab ? "on" : ""}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${t.ic}</svg>${t.n}</button>`).join("")}</nav>
