@@ -86,6 +86,17 @@
 }
 [data-theme="legacy"] .nb-topnav .nb-logo { padding: 12px 0 6px; }
 [data-theme="legacy"] .nb-topnav__plan { width: 100%; max-width: 270px; }
+@media (max-width: 719px) {
+  /* Same narrow-screen stacking as the 2026 theme, so the plan name can fit. */
+  [data-theme="legacy"] .nb-topnav__inner {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "logo avatar"
+      "plan plan"
+      "tabs tabs";
+  }
+  [data-theme="legacy"] .nb-topnav__plan { max-width: none; }
+}
 
 /* Tabs: beveled, rounded-top, sitting on the bottom edge of the masthead */
 [data-theme="legacy"] .nb-topnav__tabs {
@@ -93,8 +104,14 @@
   gap: 2px;
   border-top: 0;
   min-height: 0;
-  margin: 0 calc(-1 * var(--app-gutter));
+  margin: 0;
   padding: 0 var(--app-gutter);
+}
+[data-theme="legacy"] .nb-topnav__tabs-wrap {
+  border-top: 0;
+  min-height: 0;
+  /* Keep the tab row flush with the masthead edges at every width, including 1040px+. */
+  margin: 0 calc(-1 * var(--app-gutter));
 }
 [data-theme="legacy"] .nb-tab {
   height: auto;

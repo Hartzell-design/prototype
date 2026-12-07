@@ -14,19 +14,47 @@
   column-gap: var(--nb-space-24);
 }
 .nb-topnav .nb-logo { grid-area: logo; padding: var(--nb-space-12) 0; }
-.nb-topnav__tabs {
+.nb-topnav__tabs-wrap {
   grid-area: tabs;
-  display: flex;
+  position: relative;
   align-self: stretch;
+  min-width: 0;
   min-height: calc(var(--nb-space-24) * 2);
-  overflow-x: auto;
-  scrollbar-width: none;
   margin: 0 calc(-1 * var(--app-gutter));
-  padding: 0 calc(var(--app-gutter) - var(--nb-space-14));
   border-top: var(--nb-border-width-1) solid var(--nb-border-inverse);
 }
+.nb-topnav__tabs {
+  display: flex;
+  align-self: stretch;
+  height: 100%;
+  min-height: inherit;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 0 calc(var(--app-gutter) - var(--nb-space-14));
+  scroll-padding-inline: var(--nb-space-24);
+  -webkit-overflow-scrolling: touch;
+}
+.nb-topnav__tabs::-webkit-scrollbar { display: none; }
+
+/* Edge fades: the nav background shows through the masked end, in both themes.
+   The mask color is only used for opacity; any opaque token works. */
+.nb-topnav__tabs-wrap.is-overflow-end .nb-topnav__tabs {
+  -webkit-mask-image: linear-gradient(to right, var(--nb-color-ink-950) 0%, var(--nb-color-ink-950) calc(100% - var(--nb-space-24)), transparent 100%);
+  mask-image: linear-gradient(to right, var(--nb-color-ink-950) 0%, var(--nb-color-ink-950) calc(100% - var(--nb-space-24)), transparent 100%);
+}
+.nb-topnav__tabs-wrap.is-overflow-start .nb-topnav__tabs {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, var(--nb-color-ink-950) var(--nb-space-24), var(--nb-color-ink-950) 100%);
+  mask-image: linear-gradient(to right, transparent 0%, var(--nb-color-ink-950) var(--nb-space-24), var(--nb-color-ink-950) 100%);
+}
+.nb-topnav__tabs-wrap.is-overflow-start.is-overflow-end .nb-topnav__tabs {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, var(--nb-color-ink-950) var(--nb-space-24), var(--nb-color-ink-950) calc(100% - var(--nb-space-24)), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, var(--nb-color-ink-950) var(--nb-space-24), var(--nb-color-ink-950) calc(100% - var(--nb-space-24)), transparent 100%);
+}
+
 .nb-topnav__right { grid-area: right; display: flex; align-items: center; justify-content: flex-end; gap: var(--nb-space-12); min-width: 0; }
 .nb-topnav__plan { width: 100%; max-width: calc(var(--nb-space-30) * 9); }
+.nb-topnav__plan select { text-overflow: clip; }
 .nb-topnav__avatar {
   flex: none;
   display: inline-grid;
@@ -42,8 +70,28 @@
   letter-spacing: var(--nb-letter-spacing-0-04);
 }
 
+/* On narrow screens, give the plan name a full-width row so it can fit without ellipsis. */
+@media (max-width: 719px) {
+  .nb-topnav__inner {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "logo avatar"
+      "plan plan"
+      "tabs tabs";
+  }
+  .nb-topnav__right { display: contents; }
+  .nb-topnav__plan {
+    grid-area: plan;
+    width: 100%;
+    max-width: none;
+    padding-bottom: var(--nb-space-12);
+  }
+  .nb-topnav__avatar { grid-area: avatar; }
+}
+
 @media (min-width: 1040px) {
   .nb-topnav__inner { grid-template-columns: auto 1fr auto; grid-template-areas: "logo tabs right"; min-height: calc(var(--nb-space-30) * 2); }
-  .nb-topnav__tabs { margin: 0; padding: 0; border-top: 0; min-height: 0; }
+  .nb-topnav__tabs-wrap { margin: 0; border-top: 0; min-height: 0; }
+  .nb-topnav__tabs { margin: 0; padding: 0; min-height: 0; }
   .nb-topnav__plan { width: calc(var(--nb-space-30) * 9); }
 }
